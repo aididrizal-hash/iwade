@@ -125,3 +125,80 @@ if(form)form.addEventListener('submit',e=>{e.preventDefault();const m=$('fmsg'),
  m.style.display='block';
  m.textContent=(!n||!/^\S+@\S+\.\S+$/.test(em))?'Please enter your name and a valid email address.':'Thank you, '+n+'. This preview form is not connected yet; link it to your email or CRM before launch.'});
 }
+
+/* funnel diagram: streams -> tenets -> Delphinite */
+{
+const fx=document.getElementById('fx');
+if(fx){
+ const NS='http://www.w3.org/2000/svg',svg=fx.querySelector('.fx-svg'),tip=fx.querySelector('.fx-tip');
+ const nodes={};fx.querySelectorAll('[data-id]').forEach(n=>nodes[n.dataset.id]=n);
+ const streams=[...fx.querySelectorAll('.fx-c1 [data-id]')].map(n=>n.dataset.id);
+ const tenets=[...fx.querySelectorAll('.fx-c2 [data-id]')].map(n=>n.dataset.id);
+ const edges=[];
+ streams.forEach(s=>nodes[s].dataset.to.split(' ').forEach(t=>edges.push({a:s,b:t})));
+ tenets.forEach(t=>edges.push({a:t,b:'hub'}));
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let parts=[];
+ const draw=()=>{
+  const R=fx.getBoundingClientRect();if(!R.width)return;
+  const horiz=nodes[tenets[0]].getBoundingClientRect().left>nodes[streams[0]].getBoundingClientRect().right;
+  svg.setAttribute('viewBox',`0 0 ${R.width} ${R.height}`);
+  svg.innerHTML='';parts=[];
+  edges.forEach((e,i)=>{
+   const A=nodes[e.a].getBoundingClientRect(),B=nodes[e.b].getBoundingClientRect();
+   let d;
+   if(horiz){const x1=A.right-R.left,y1=A.top+A.height/2-R.top,x2=B.left-R.left,y2=B.top+B.height/2-R.top,m=(x2-x1)*.55;d=`M${x1},${y1} C${x1+m},${y1} ${x2-m},${y2} ${x2},${y2}`}
+   else{const x1=A.left+A.width/2-R.left,y1=A.bottom-R.top,x2=B.left+B.width/2-R.left,y2=B.top-R.top,m=(y2-y1)*.55;d=`M${x1},${y1} C${x1},${y1+m} ${x2},${y2-m} ${x2},${y2}`}
+   const p=document.createElementNS(NS,'path');p.setAttribute('d',d);p.setAttribute('class','fx-e');svg.appendChild(p);
+   e.p=p;e.len=p.getTotalLength();
+  });
+  if(!reduce)edges.forEach(e=>{for(let k=0;k<2;k++){const c=document.createElementNS(NS,'circle');c.setAttribute('class','fx-p');c.setAttribute('r','2.2');svg.appendChild(c);parts.push({e,c,t:Math.random(),v:.0028+Math.random()*.0022})}});
+  paint();
+ };
+ let active=null,auto=0,hold=false;
+ const chain=id=>{
+  const on=new Set([id]);
+  if(streams.includes(id)){nodes[id].dataset.to.split(' ').forEach(t=>on.add(t));on.add('hub')}
+  else if(tenets.includes(id)){streams.forEach(s=>{if(nodes[s].dataset.to.split(' ').includes(id))on.add(s)});on.add('hub')}
+  else if(id==='hub'){Object.keys(nodes).forEach(k=>on.add(k))}
+  return on;
+ };
+ const lit=(e,on)=>on.has(e.a)&&on.has(e.b)&&(!streams.includes(active)||e.a===active||e.b==='hub')&&(!tenets.includes(active)||e.b===active||e.a===active);
+ const paint=()=>{
+  const on=active?chain(active):new Set();
+  fx.classList.toggle('dim',!!active);
+  Object.entries(nodes).forEach(([k,n])=>n.classList.toggle('on',on.has(k)));
+  edges.forEach(e=>{e.on=!!active&&lit(e,on);e.p&&e.p.classList.toggle('on',e.on)});
+  parts.forEach(q=>{q.c.classList.toggle('on',q.e.on);q.c.setAttribute('r',q.e.on?'3.2':'2.2')});
+ };
+ const showTip=n=>{
+  tip.innerHTML='';const em=document.createElement('em'),b=document.createElement('b'),s=document.createElement('span');
+  em.textContent=n.dataset.tier;b.textContent=n.dataset.title;s.textContent=n.dataset.tip;tip.append(em,b,s);tip.hidden=false;
+  const R=fx.getBoundingClientRect(),A=n.getBoundingClientRect(),W=tip.offsetWidth,H=tip.offsetHeight;
+  let x=A.left-R.left+A.width/2-W/2,y=A.bottom-R.top+10;
+  if(y+H>R.height+40)y=A.top-R.top-H-10;
+  x=Math.max(8,Math.min(R.width-W-8,x));
+  tip.style.left=x+'px';tip.style.top=y+'px';
+ };
+ const hideTip=()=>{tip.hidden=true};
+ const focusNode=n=>{hold=true;active=n.dataset.id;paint();showTip(n)};
+ const release=()=>{hold=false;hideTip()};
+ Object.values(nodes).forEach(n=>{
+  n.addEventListener('mouseenter',()=>focusNode(n));
+  n.addEventListener('focus',()=>focusNode(n));
+  n.addEventListener('mouseleave',release);
+  n.addEventListener('blur',release);
+  n.addEventListener('click',e=>{e.stopPropagation();if(!tip.hidden&&active===n.dataset.id&&hold){release()}else focusNode(n)});
+ });
+ document.addEventListener('click',e=>{if(!fx.contains(e.target))release()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')release()});
+ const order=[...streams,'hub'];
+ setInterval(()=>{if(hold||document.hidden)return;active=order[auto++%order.length];paint()},2600);
+ let vis=true;const io=new IntersectionObserver(es=>{vis=es[0].isIntersecting});io.observe(fx);
+ const tick=()=>{
+  if(vis)parts.forEach(q=>{q.t+=q.v*(q.e.on?2.2:1);if(q.t>1)q.t-=1;const pt=q.e.p.getPointAtLength(q.t*q.e.len);q.c.setAttribute('cx',pt.x);q.c.setAttribute('cy',pt.y)});
+  requestAnimationFrame(tick)};
+ const fro=new ResizeObserver(()=>draw());fro.observe(fx);
+ draw();active=streams[0];paint();if(!reduce)requestAnimationFrame(tick);
+}
+}

@@ -82,3 +82,50 @@
 .lg-foot .ico{width:16px;height:16px;color:var(--mut);margin-top:2px}
 @media(max-width:860px){.lg{grid-template-columns:minmax(0,1fr)}.lg-l .mid{padding:24px 0 8px}.lg-l ul,.lg-l small{display:none}}
 html.gate body{visibility:hidden}
+
+/* funnel diagram */
+.fun{background:radial-gradient(circle at 78% 40%,rgba(15,126,224,.22),transparent 45%),linear-gradient(160deg,#061727,#071a2f 60%,#051524);overflow:hidden}
+.fx{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,.95fr);gap:0 clamp(48px,7vw,110px);margin-top:84px}
+.fx-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:0}
+.fx-col{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:space-around;gap:12px}
+.fx-lab{position:absolute;top:-34px;left:0;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#6bd5f6;margin:0}
+.fx-n{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:center;width:100%;text-align:left;background:#0b2440;border:1px solid rgba(118,203,255,.18);border-radius:12px;padding:11px 14px;color:#fff;font:inherit;cursor:pointer;transition:border-color .3s,background .3s,box-shadow .3s,opacity .3s}
+.fx-n b{display:block;font-size:14.5px;line-height:1.25}
+.fx-n small{display:block;font-size:12.5px;color:#8ea6bf;line-height:1.35;margin-top:2px}
+.fx-n .ib{width:36px;height:36px;border-radius:10px;margin:0}
+.fx-n .ib .ico{width:18px;height:18px}
+.fx-n.t2{background:#0d2c4d}
+.fx-n.on{border-color:#3fb4ff;background:#103a63;box-shadow:0 0 0 1px #3fb4ff,0 0 28px rgba(63,180,255,.35)}
+.fx.dim .fx-n:not(.on)>span{opacity:.5}
+.fx-n:hover,.fx-n:focus-visible{border-color:#7edaff}
+.fx-c3{justify-content:center}
+.fx-hub{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;background:linear-gradient(160deg,#0d2c4d,#081f38);border:1px solid rgba(118,203,255,.3);border-radius:20px;padding:26px 22px;color:#fff;font:inherit;cursor:pointer;width:100%;transition:box-shadow .3s,border-color .3s}
+.fx-hub img{width:min(150px,60%);height:auto;border-radius:26px;position:relative}
+.fx-hub .ring{position:absolute;top:26px;left:50%;width:min(150px,60%);aspect-ratio:1;transform:translateX(-50%);border-radius:30px;box-shadow:0 0 40px 6px rgba(41,160,255,.55);animation:hubglow 2.6s ease-in-out infinite}
+@keyframes hubglow{50%{opacity:.35}}
+.fx-hub b{font-size:24px;letter-spacing:-.02em}
+.fx-hub small{color:#b4c5d7;font-size:13.5px;line-height:1.4;max-width:30ch}
+.fx-mods{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.fx-mods span{font-size:11.5px;font-weight:700;color:#7edaff;border:1px solid rgba(118,203,255,.3);border-radius:99px;padding:3px 9px}
+.fx-hub.on{border-color:#7edaff;box-shadow:0 0 0 1px #3fb4ff,0 0 50px rgba(63,180,255,.45)}
+.fx-e{fill:none;stroke:rgba(126,218,255,.16);stroke-width:1.4;transition:stroke .4s,stroke-width .4s}
+.fx-e.on{stroke:#3fb4ff;stroke-width:2.2;stroke-dasharray:7 9;animation:flow 1s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.fx-p{fill:#7edaff;opacity:.55}
+.fx-p.on{fill:#e6f7ff;opacity:1}
+.fx-tip{position:absolute;z-index:5;width:min(300px,calc(100% - 16px));background:#fff;color:var(--ink);border-radius:14px;padding:16px 18px;box-shadow:0 24px 60px rgba(0,0,0,.4);font-size:14px;line-height:1.5;pointer-events:none}
+.fx-tip b{display:block;font-size:15.5px;color:var(--h);margin-bottom:4px}
+.fx-tip em{display:block;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.fx-tip span{color:var(--mut)}
+.fx-hint{display:flex;align-items:center;justify-content:center;gap:8px;color:#8ea6bf;font-size:13.5px;margin-top:30px}
+.fx-hint .ico{width:16px;height:16px}
+@media(max-width:900px){
+ .fx{grid-template-columns:minmax(0,1fr);gap:64px 0}
+ .fx-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .fx-lab{position:static;grid-column:1/-1;margin-bottom:2px}
+ .fx-c3 .fx-lab{display:none}
+ .fx-c3{display:flex}
+ .fx-n{grid-template-columns:minmax(0,1fr);padding:10px 12px}
+ .fx-n .ib{display:none}
+}
+@media(max-width:420px){.fx-n small{display:none}}
