@@ -7,6 +7,7 @@ document.querySelectorAll('.logout').forEach(b=>b.addEventListener('click',()=>{
 const lf=document.getElementById('lform');
 if(lf){
  if(has())location.replace('overview.html');
+ try{if(sessionStorage.getItem('fcn_msg')){sessionStorage.removeItem('fcn_msg');const m=document.getElementById('lerr');m.style.display='block';m.style.background='#e9f3fe';m.style.color='#07315a';m.textContent='The proposal was updated since you signed in. Please sign in again.'}}catch(x){}
  const pw=document.getElementById('lp'),tg=document.getElementById('lt');
  tg.addEventListener('click',()=>{const h=pw.type==='password';pw.type=h?'text':'password';tg.textContent=h?'Hide':'Show';tg.setAttribute('aria-pressed',h)});
  lf.addEventListener('submit',async e=>{e.preventDefault();
