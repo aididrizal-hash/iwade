@@ -129,3 +129,8 @@ html.gate body{visibility:hidden}
  .fx-n .ib{display:none}
 }
 @media(max-width:420px){.fx-n small{display:none}}
+.fun .h2{color:#fff}
+.fun .sub{color:var(--soft)}
+.fun .kick{color:#6bd5f6}
+.fun .ocr .kick{color:var(--blue)}
+.fun .ocr h3{color:var(--h)}
