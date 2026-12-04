@@ -134,3 +134,27 @@ html.gate body{visibility:hidden}
 .fun .kick{color:#6bd5f6}
 .fun .ocr .kick{color:var(--blue)}
 .fun .ocr h3{color:var(--h)}
+
+/* calculation popups */
+.kw{position:relative}
+.kb{width:100%;text-align:left;font:inherit;color:inherit;cursor:pointer;transition:border-color .2s,box-shadow .2s}
+.kb:hover,.kw.open .kb{border-color:#9cc3ea;box-shadow:0 10px 26px rgba(16,33,59,.08)}
+.kb .hint{display:flex;align-items:center;gap:6px;font-style:normal;font-size:12.5px;font-weight:700;color:var(--blue);margin-top:12px}
+.kb .hint .ico{width:15px;height:15px}
+.calc{display:none;position:absolute;z-index:30;top:calc(100% + 10px);left:0;width:min(380px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px rgba(16,33,59,.2);padding:18px 18px 14px}
+.calc::before{content:"";position:absolute;top:-7px;left:28px;width:12px;height:12px;background:#fff;border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.kw:nth-child(n+3) .calc{left:auto;right:0}
+.kw:nth-child(n+3) .calc::before{left:auto;right:28px}
+.kw.open .calc{display:block}
+@media(hover:hover){.kw:hover .calc{display:block}}
+.calc h4{margin:0 0 10px;font-size:15px;color:var(--h)}
+.ct{width:100%;border-collapse:collapse;font-size:13.5px}
+.ct td{padding:8px 0;border-bottom:1px solid var(--line);vertical-align:top;color:#36506b;background:none}
+.ct td.n{padding-left:12px;text-align:right;white-space:nowrap;font-weight:700;color:var(--h)}
+.ct tr.tot td{color:var(--blue);font-weight:700;border-bottom:2px solid var(--blue)}
+.ct tr:last-child td{border-bottom:0}
+.calc .src{font-size:12px;color:var(--mut);margin-top:10px;line-height:1.45}
+@media(max-width:1000px){.kw:nth-child(n+3) .calc{left:0;right:auto}.kw:nth-child(n+3) .calc::before{left:28px;right:auto}.kw:nth-child(even) .calc{left:auto;right:0}.kw:nth-child(even) .calc::before{left:auto;right:28px}}
+@media(max-width:480px){.calc{position:relative;top:auto;width:auto;margin-top:10px}.kw:nth-child(n) .calc{left:0;right:0}}
+.kb{height:100%;display:flex;flex-direction:column}
+.kb .hint{margin-top:auto;padding-top:12px}

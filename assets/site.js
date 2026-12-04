@@ -203,3 +203,14 @@ if(fx){
  draw();active=streams[0];paint();if(!reduce)requestAnimationFrame(tick);
 }
 }
+
+/* outcome calculation popups */
+{
+const ws=document.querySelectorAll('.kw');
+if(ws.length){
+ const close=x=>ws.forEach(w=>{if(w!==x){w.classList.remove('open');w.querySelector('.kb').setAttribute('aria-expanded','false')}});
+ ws.forEach(w=>{const b=w.querySelector('.kb');b.addEventListener('click',e=>{e.stopPropagation();const o=!w.classList.contains('open');close(w);w.classList.toggle('open',o);b.setAttribute('aria-expanded',o)})});
+ document.addEventListener('click',e=>{if(!e.target.closest('.kw'))close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+}
+}
